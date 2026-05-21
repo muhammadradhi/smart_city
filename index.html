@@ -11,329 +11,160 @@
 </head>
 <body>
 
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Modal Container -->
+<div id="modalOverlay" class="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 id="modalTitle">Modal</h3>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter"></div>
+    </div>
+</div>
+
 <!-- Sidebar -->
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">
-        <div class="logo-icon">
-            <i class="fas fa-city"></i>
-        </div>
-        <div class="logo-text">
-            <h1>SmartCity</h1>
-            <span>AI × Blockchain</span>
-        </div>
+        <div class="logo-icon"><i class="fas fa-city"></i></div>
+        <div class="logo-text"><h1>SmartCity</h1><span>AI × Blockchain</span></div>
     </div>
-
     <nav class="sidebar-nav">
-        <a href="#" class="nav-item active" data-page="dashboard">
-            <i class="fas fa-th-large"></i>
-            <span>Dashboard</span>
-        </a>
-        <a href="#" class="nav-item" data-page="ai-analytics">
-            <i class="fas fa-brain"></i>
-            <span>AI Analytics</span>
-            <span class="badge badge-ai">AI</span>
-        </a>
-        <a href="#" class="nav-item" data-page="blockchain">
-            <i class="fas fa-link"></i>
-            <span>Blockchain</span>
-            <span class="badge badge-bc">BC</span>
-        </a>
-        <a href="#" class="nav-item" data-page="traffic">
-            <i class="fas fa-traffic-light"></i>
-            <span>Lalu Lintas</span>
-        </a>
-        <a href="#" class="nav-item" data-page="energy">
-            <i class="fas fa-bolt"></i>
-            <span>Energi</span>
-        </a>
-        <a href="#" class="nav-item" data-page="environment">
-            <i class="fas fa-leaf"></i>
-            <span>Lingkungan</span>
-        </a>
-        <a href="#" class="nav-item" data-page="public-safety">
-            <i class="fas fa-shield-alt"></i>
-            <span>Keamanan</span>
-        </a>
-        <a href="#" class="nav-item" data-page="citizens">
-            <i class="fas fa-users"></i>
-            <span>Warga</span>
-        </a>
-        <a href="#" class="nav-item" data-page="reports">
-            <i class="fas fa-chart-bar"></i>
-            <span>Laporan</span>
-        </a>
+        <a href="#" class="nav-item active" data-page="dashboard"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+        <a href="#" class="nav-item" data-page="ai-analytics"><i class="fas fa-brain"></i><span>AI Analytics</span><span class="badge badge-ai">AI</span></a>
+        <a href="#" class="nav-item" data-page="blockchain"><i class="fas fa-link"></i><span>Blockchain</span><span class="badge badge-bc">BC</span></a>
+        <a href="#" class="nav-item" data-page="traffic"><i class="fas fa-traffic-light"></i><span>Lalu Lintas</span></a>
+        <a href="#" class="nav-item" data-page="energy"><i class="fas fa-bolt"></i><span>Energi</span></a>
+        <a href="#" class="nav-item" data-page="environment"><i class="fas fa-leaf"></i><span>Lingkungan</span></a>
+        <a href="#" class="nav-item" data-page="public-safety"><i class="fas fa-shield-alt"></i><span>Keamanan</span></a>
+        <a href="#" class="nav-item" data-page="citizens"><i class="fas fa-users"></i><span>Warga</span></a>
+        <a href="#" class="nav-item" data-page="reports"><i class="fas fa-chart-bar"></i><span>Laporan</span></a>
+        <div class="nav-divider"></div>
+        <a href="#" class="nav-item" data-page="notifications"><i class="fas fa-bell"></i><span>Notifikasi</span><span class="badge badge-red" id="notifBadgeCount">5</span></a>
+        <a href="#" class="nav-item" data-page="settings"><i class="fas fa-cog"></i><span>Pengaturan</span></a>
+        <a href="#" class="nav-item" data-page="profile"><i class="fas fa-user-circle"></i><span>Profile</span></a>
     </nav>
-
     <div class="sidebar-footer">
-        <div class="user-profile">
-            <div class="user-avatar">
-                <img src="https://ui-avatars.com/api/?name=Admin+Kota&background=6366f1&color=fff&size=40" alt="User">
-            </div>
-            <div class="user-info">
-                <p class="user-name">Admin Kota</p>
-                <p class="user-role">Super Admin</p>
-            </div>
+        <div class="user-profile" onclick="navigateTo('profile')" style="cursor:pointer;">
+            <div class="user-avatar"><img src="https://ui-avatars.com/api/?name=Admin+Kota&background=6366f1&color=fff&size=40" alt="User"></div>
+            <div class="user-info"><p class="user-name">Admin Kota</p><p class="user-role">Super Admin</p></div>
         </div>
     </div>
 </aside>
 
-<!-- Main Content -->
 <main class="main-content">
-    <!-- Top Header -->
     <header class="top-header">
         <div class="header-left">
-            <button class="menu-toggle" id="menuToggle">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" placeholder="Cari data, laporan, atau layanan...">
-            </div>
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Cari data, laporan, atau layanan..."></div>
         </div>
         <div class="header-right">
-            <div class="header-time">
-                <i class="fas fa-clock"></i>
-                <span id="liveTime">--:--:--</span>
-            </div>
-            <button class="header-btn" id="themeToggle" title="Toggle Theme">
-                <i class="fas fa-moon"></i>
-            </button>
-            <button class="header-btn notification-btn" id="notifBtn">
-                <i class="fas fa-bell"></i>
-                <span class="notif-count">5</span>
-            </button>
-            <button class="header-btn">
-                <i class="fas fa-cog"></i>
-            </button>
+            <div class="header-time"><i class="fas fa-clock"></i><span id="liveTime">--:--:--</span></div>
+            <button class="header-btn" id="themeToggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+            <button class="header-btn" id="notifQuickBtn"><i class="fas fa-bell"></i><span class="notif-count" id="headerNotifCount">5</span></button>
+            <button class="header-btn" id="settingsQuickBtn"><i class="fas fa-cog"></i></button>
         </div>
     </header>
 
-    <!-- Notification Panel -->
     <div class="notification-panel" id="notifPanel">
-        <div class="notif-header">
-            <h3>Notifikasi</h3>
-            <button class="mark-read">Tandai Semua Dibaca</button>
-        </div>
-        <div class="notif-list">
-            <div class="notif-item unread">
-                <div class="notif-icon ai"><i class="fas fa-brain"></i></div>
-                <div class="notif-text">
-                    <p>AI mendeteksi anomali lalu lintas di Jl. Sudirman</p>
-                    <span>2 menit lalu</span>
-                </div>
-            </div>
-            <div class="notif-item unread">
-                <div class="notif-icon bc"><i class="fas fa-link"></i></div>
-                <div class="notif-text">
-                    <p>Smart Contract #4821 berhasil divalidasi</p>
-                    <span>5 menit lalu</span>
-                </div>
-            </div>
-            <div class="notif-item unread">
-                <div class="notif-icon energy"><i class="fas fa-bolt"></i></div>
-                <div class="notif-text">
-                    <p>Konsumsi energi sektor A turun 12%</p>
-                    <span>12 menit lalu</span>
-                </div>
-            </div>
-            <div class="notif-item">
-                <div class="notif-icon safety"><i class="fas fa-shield-alt"></i></div>
-                <div class="notif-text">
-                    <p>Patroli keamanan zona 3 selesai</p>
-                    <span>30 menit lalu</span>
-                </div>
-            </div>
-            <div class="notif-item">
-                <div class="notif-icon env"><i class="fas fa-leaf"></i></div>
-                <div class="notif-text">
-                    <p>Kualitas udara Zona Hijau: Sangat Baik</p>
-                    <span>1 jam lalu</span>
-                </div>
-            </div>
-        </div>
+        <div class="notif-header"><h3>Notifikasi</h3><button class="mark-read" onclick="navigateTo('notifications')">Lihat Semua</button></div>
+        <div class="notif-list" id="notifPanelList"></div>
     </div>
 
     <!-- ============================================ -->
-    <!-- PAGE: DASHBOARD (Default / Active)          -->
+    <!-- PAGE: DASHBOARD                              -->
     <!-- ============================================ -->
     <div class="page-content" id="page-dashboard">
-
         <section class="welcome-banner">
             <div class="welcome-text">
                 <h2>Selamat Datang di Smart City Command Center</h2>
-                <p>Sistem terintegrasi berbasis <strong>Artificial Intelligence</strong> dan <strong>Blockchain</strong> untuk manajemen kota cerdas yang efisien, transparan, dan berkelanjutan.</p>
+                <p>Sistem terintegrasi berbasis <strong>AI</strong> dan <strong>Blockchain</strong> untuk manajemen kota cerdas yang efisien.</p>
                 <div class="welcome-stats">
-                    <div class="ws-item">
-                        <span class="ws-number">98.7%</span>
-                        <span class="ws-label">Uptime Sistem</span>
-                    </div>
-                    <div class="ws-item">
-                        <span class="ws-number">2,847</span>
-                        <span class="ws-label">IoT Sensors</span>
-                    </div>
-                    <div class="ws-item">
-                        <span class="ws-number">1.2M</span>
-                        <span class="ws-label">Block Verified</span>
-                    </div>
+                    <div class="ws-item ws-clickable" onclick="showToast('Uptime sistem: 98.7% — semua node operasional')"><span class="ws-number">98.7%</span><span class="ws-label">Uptime Sistem</span></div>
+                    <div class="ws-item ws-clickable" onclick="showToast('2,847 sensor IoT aktif tersebar di 8 zona kota')"><span class="ws-number">2,847</span><span class="ws-label">IoT Sensors</span></div>
+                    <div class="ws-item ws-clickable" onclick="showToast('1.2M block telah divalidasi di jaringan blockchain')"><span class="ws-number">1.2M</span><span class="ws-label">Block Verified</span></div>
                 </div>
             </div>
             <div class="welcome-visual">
-                <div class="city-illustration">
-                    <div class="building b1"></div>
-                    <div class="building b2"></div>
-                    <div class="building b3"></div>
-                    <div class="building b4"></div>
-                    <div class="building b5"></div>
-                    <div class="pulse-ring"></div>
-                    <div class="pulse-ring r2"></div>
-                </div>
+                <div class="city-illustration"><div class="building b1"></div><div class="building b2"></div><div class="building b3"></div><div class="building b4"></div><div class="building b5"></div><div class="pulse-ring"></div><div class="pulse-ring r2"></div></div>
             </div>
         </section>
 
-        <!-- KPI Cards -->
         <section class="kpi-grid">
-            <div class="kpi-card kpi-traffic">
+            <div class="kpi-card kpi-traffic ws-clickable" onclick="openKpiDetail('traffic')">
                 <div class="kpi-icon"><i class="fas fa-car"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Lalu Lintas</span>
-                    <span class="kpi-value" id="kpiTraffic">84.2%</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-down"></i> 3.1% vs kemarin</span>
-                </div>
+                <div class="kpi-info"><span class="kpi-label">Lalu Lintas</span><span class="kpi-value" id="kpiTraffic">84.2%</span><span class="kpi-change positive"><i class="fas fa-arrow-down"></i> 3.1% vs kemarin</span></div>
                 <div class="kpi-sparkline"><canvas id="sparkTraffic"></canvas></div>
             </div>
-            <div class="kpi-card kpi-energy">
+            <div class="kpi-card kpi-energy ws-clickable" onclick="openKpiDetail('energy')">
                 <div class="kpi-icon"><i class="fas fa-bolt"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Konsumsi Energi</span>
-                    <span class="kpi-value" id="kpiEnergy">4.8 GW</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-down"></i> 5.2% vs kemarin</span>
-                </div>
+                <div class="kpi-info"><span class="kpi-label">Konsumsi Energi</span><span class="kpi-value" id="kpiEnergy">4.8 GW</span><span class="kpi-change positive"><i class="fas fa-arrow-down"></i> 5.2% vs kemarin</span></div>
                 <div class="kpi-sparkline"><canvas id="sparkEnergy"></canvas></div>
             </div>
-            <div class="kpi-card kpi-water">
+            <div class="kpi-card kpi-water ws-clickable" onclick="openKpiDetail('water')">
                 <div class="kpi-icon"><i class="fas fa-tint"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Distribusi Air</span>
-                    <span class="kpi-value" id="kpiWater">92.5%</span>
-                    <span class="kpi-change negative"><i class="fas fa-arrow-up"></i> 1.8% loss rate</span>
-                </div>
+                <div class="kpi-info"><span class="kpi-label">Distribusi Air</span><span class="kpi-value" id="kpiWater">92.5%</span><span class="kpi-change negative"><i class="fas fa-arrow-up"></i> 1.8% loss rate</span></div>
                 <div class="kpi-sparkline"><canvas id="sparkWater"></canvas></div>
             </div>
-            <div class="kpi-card kpi-air">
+            <div class="kpi-card kpi-air ws-clickable" onclick="openKpiDetail('air')">
                 <div class="kpi-icon"><i class="fas fa-wind"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Kualitas Udara (AQI)</span>
-                    <span class="kpi-value" id="kpiAir">42</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> Baik</span>
-                </div>
+                <div class="kpi-info"><span class="kpi-label">Kualitas Udara (AQI)</span><span class="kpi-value" id="kpiAir">42</span><span class="kpi-change positive"><i class="fas fa-check"></i> Baik</span></div>
                 <div class="kpi-sparkline"><canvas id="sparkAir"></canvas></div>
             </div>
-            <div class="kpi-card kpi-waste">
+            <div class="kpi-card kpi-waste ws-clickable" onclick="openKpiDetail('waste')">
                 <div class="kpi-icon"><i class="fas fa-recycle"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Pengelolaan Sampah</span>
-                    <span class="kpi-value" id="kpiWaste">78.3%</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 2.4% didaur ulang</span>
-                </div>
+                <div class="kpi-info"><span class="kpi-label">Pengelolaan Sampah</span><span class="kpi-value" id="kpiWaste">78.3%</span><span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 2.4% didaur ulang</span></div>
                 <div class="kpi-sparkline"><canvas id="sparkWaste"></canvas></div>
             </div>
-            <div class="kpi-card kpi-blockchain">
+            <div class="kpi-card kpi-blockchain ws-clickable" onclick="openKpiDetail('blockchain')">
                 <div class="kpi-icon"><i class="fas fa-cubes"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Blockchain Blocks</span>
-                    <span class="kpi-value" id="kpiBC">1,284,567</span>
-                    <span class="kpi-change positive"><i class="fas fa-link"></i> +142/hari</span>
-                </div>
+                <div class="kpi-info"><span class="kpi-label">Blockchain Blocks</span><span class="kpi-value" id="kpiBC">1,284,567</span><span class="kpi-change positive"><i class="fas fa-link"></i> +142/hari</span></div>
                 <div class="kpi-sparkline"><canvas id="sparkBC"></canvas></div>
             </div>
         </section>
 
-        <!-- Charts Row 1 -->
         <section class="charts-row">
             <div class="chart-card">
                 <div class="chart-header">
-                    <div>
-                        <h3>📊 AI — Prediksi Kepadatan Kota</h3>
-                        <p>Analisis prediktif menggunakan Neural Network</p>
-                    </div>
+                    <div><h3>📊 AI — Prediksi Kepadatan Kota</h3><p>Analisis prediktif menggunakan Neural Network</p></div>
                     <div class="chart-actions">
-                        <button class="chart-btn active">7 Hari</button>
-                        <button class="chart-btn">30 Hari</button>
-                        <button class="chart-btn">90 Hari</button>
+                        <button class="chart-btn active" data-range="7" onclick="changeChartRange(this,7)">7 Hari</button>
+                        <button class="chart-btn" data-range="30" onclick="changeChartRange(this,30)">30 Hari</button>
+                        <button class="chart-btn" data-range="90" onclick="changeChartRange(this,90)">90 Hari</button>
                     </div>
                 </div>
-                <div class="chart-body">
-                    <canvas id="chartDensity"></canvas>
-                </div>
+                <div class="chart-body"><canvas id="chartDensity"></canvas></div>
                 <div class="chart-footer">
-                    <div class="ai-insight">
+                    <div class="ai-insight ws-clickable" onclick="showAiInsightDetail()">
                         <i class="fas fa-robot"></i>
-                        <span><strong>AI Insight:</strong> Model prediksi menunjukkan puncak kepadatan pada hari Jumat pukul 17:00. Disarankan penyesuaian sinyal lalu lintas otomatis di 12 persimpangan utama.</span>
+                        <span><strong>AI Insight:</strong> Model prediksi menunjukkan puncak kepadatan pada hari Jumat pukul 17:00.</span>
+                        <i class="fas fa-chevron-right" style="margin-left:auto;font-size:12px;color:var(--text-light);"></i>
                     </div>
                 </div>
             </div>
             <div class="chart-card">
                 <div class="chart-header">
-                    <div>
-                        <h3>⚡ Distribusi Energi Real-Time</h3>
-                        <p>Monitoring jaringan listrik pintar</p>
-                    </div>
+                    <div><h3>⚡ Distribusi Energi Real-Time</h3><p>Monitoring jaringan listrik pintar</p></div>
                 </div>
-                <div class="chart-body">
-                    <canvas id="chartEnergy"></canvas>
-                </div>
+                <div class="chart-body"><canvas id="chartEnergy"></canvas></div>
                 <div class="chart-footer">
-                    <div class="ai-insight">
+                    <div class="ai-insight ws-clickable" onclick="showToast('AI sedang mengoptimalkan load balancing di 24 sub-grid')">
                         <i class="fas fa-robot"></i>
-                        <span><strong>AI Optimasi:</strong> Load balancing otomatis mengalihkan 8% beban ke grid solar panel. Efisiensi meningkat 6.3%.</span>
+                        <span><strong>AI Optimasi:</strong> Load balancing otomatis mengalihkan 8% beban ke solar panel.</span>
+                        <i class="fas fa-chevron-right" style="margin-left:auto;font-size:12px;color:var(--text-light);"></i>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Blockchain Section -->
-        <section class="section-title">
-            <h2><i class="fas fa-link"></i> Blockchain Monitoring</h2>
-            <p>Verifikasi data kota secara transparan dan immutable</p>
-        </section>
-
+        <section class="section-title"><h2><i class="fas fa-link"></i> Blockchain Monitoring</h2><p>Verifikasi data kota secara transparan dan immutable</p></section>
         <section class="blockchain-grid">
-            <div class="bc-card bc-transactions">
-                <div class="bc-card-header">
-                    <h3><i class="fas fa-exchange-alt"></i> Transaksi Terbaru</h3>
-                    <span class="bc-status online"><i class="fas fa-circle"></i> Live</span>
-                </div>
-                <div class="bc-tx-list" id="bcTxList"></div>
-            </div>
-            <div class="bc-card bc-contracts">
-                <div class="bc-card-header">
-                    <h3><i class="fas fa-file-contract"></i> Smart Contracts</h3>
-                    <span class="bc-badge">12 Aktif</span>
-                </div>
-                <div class="contract-list" id="contractList"></div>
-            </div>
-            <div class="bc-card bc-integrity">
-                <div class="bc-card-header">
-                    <h3><i class="fas fa-fingerprint"></i> Data Integrity</h3>
-                </div>
-                <div class="integrity-chart">
-                    <canvas id="chartIntegrity"></canvas>
-                </div>
-                <div class="integrity-stats">
-                    <div class="int-stat">
-                        <span class="int-label">Verifikasi</span>
-                        <span class="int-value">100%</span>
-                    </div>
-                    <div class="int-stat">
-                        <span class="int-label">Tamper Proof</span>
-                        <span class="int-value">✓ Aman</span>
-                    </div>
-                    <div class="int-stat">
-                        <span class="int-label">Hash Rate</span>
-                        <span class="int-value">2.4 TH/s</span>
-                    </div>
-                </div>
-            </div>
+            <div class="bc-card bc-transactions"><div class="bc-card-header"><h3><i class="fas fa-exchange-alt"></i> Transaksi Terbaru</h3><span class="bc-status online"><i class="fas fa-circle"></i> Live</span></div><div class="bc-tx-list" id="bcTxList"></div></div>
+            <div class="bc-card bc-contracts"><div class="bc-card-header"><h3><i class="fas fa-file-contract"></i> Smart Contracts</h3><span class="bc-badge">12 Aktif</span></div><div class="contract-list" id="contractList"></div></div>
+            <div class="bc-card bc-integrity"><div class="bc-card-header"><h3><i class="fas fa-fingerprint"></i> Data Integrity</h3></div><div class="integrity-chart"><canvas id="chartIntegrity"></canvas></div><div class="integrity-stats"><div class="int-stat"><span class="int-label">Verifikasi</span><span class="int-value">100%</span></div><div class="int-stat"><span class="int-label">Tamper Proof</span><span class="int-value">✓ Aman</span></div><div class="int-stat"><span class="int-label">Hash Rate</span><span class="int-value">2.4 TH/s</span></div></div></div>
         </section>
     </div>
 
@@ -341,596 +172,372 @@
     <!-- PAGE: AI ANALYTICS                           -->
     <!-- ============================================ -->
     <div class="page-content page-hidden" id="page-ai-analytics">
-        <div class="page-header">
-            <h1><i class="fas fa-brain" style="color: #06b6d4;"></i> AI Analytics & Prediksi</h1>
-            <p>Machine Learning untuk pengambilan keputusan kota yang lebih cerdas</p>
-        </div>
-
+        <div class="page-header"><h1><i class="fas fa-brain" style="color:#06b6d4;"></i> AI Analytics & Prediksi</h1><p>Machine Learning untuk pengambilan keputusan kota yang lebih cerdas</p></div>
         <section class="ai-grid">
             <div class="ai-card ai-predictions">
-                <div class="ai-card-header">
-                    <h3><i class="fas fa-chart-line"></i> Prediksi AI</h3>
-                    <span class="ai-badge">Model v3.2</span>
-                </div>
+                <div class="ai-card-header"><h3><i class="fas fa-chart-line"></i> Prediksi AI</h3><span class="ai-badge">Model v3.2</span></div>
                 <div class="prediction-items">
-                    <div class="pred-item">
-                        <div class="pred-icon"><i class="fas fa-car"></i></div>
-                        <div class="pred-info">
-                            <h4>Kemacetan Besok</h4>
-                            <p>Kemungkinan 78% kemacetan di koridor A antara 07:00–09:00</p>
-                            <div class="pred-bar"><div class="pred-fill" style="width:78%"></div></div>
-                        </div>
-                        <span class="pred-confidence high">78%</span>
-                    </div>
-                    <div class="pred-item">
-                        <div class="pred-icon"><i class="fas fa-bolt"></i></div>
-                        <div class="pred-info">
-                            <h4>Lonjakan Energi</h4>
-                            <p>Prediksi konsumsi naik 15% saat weekend</p>
-                            <div class="pred-bar"><div class="pred-fill" style="width:65%"></div></div>
-                        </div>
-                        <span class="pred-confidence medium">65%</span>
-                    </div>
-                    <div class="pred-item">
-                        <div class="pred-icon"><i class="fas fa-cloud-rain"></i></div>
-                        <div class="pred-info">
-                            <h4>Cuaca Ekstrem</h4>
-                            <p>Potensi hujan deras 3 hari lagi, siagakan drainase</p>
-                            <div class="pred-bar"><div class="pred-fill" style="width:45%"></div></div>
-                        </div>
-                        <span class="pred-confidence low">45%</span>
-                    </div>
-                    <div class="pred-item">
-                        <div class="pred-icon"><i class="fas fa-hospital"></i></div>
-                        <div class="pred-info">
-                            <h4>Kapasitas RS</h4>
-                            <p>RS Umum diprediksi 90% full pada akhir pekan</p>
-                            <div class="pred-bar"><div class="pred-fill" style="width:90%"></div></div>
-                        </div>
-                        <span class="pred-confidence high">90%</span>
-                    </div>
+                    <div class="pred-item ws-clickable" onclick="showPredictionDetail(0)"><div class="pred-icon"><i class="fas fa-car"></i></div><div class="pred-info"><h4>Kemacetan Besok</h4><p>Kemungkinan 78% kemacetan di koridor A antara 07:00–09:00</p><div class="pred-bar"><div class="pred-fill" style="width:78%"></div></div></div><span class="pred-confidence high">78%</span></div>
+                    <div class="pred-item ws-clickable" onclick="showPredictionDetail(1)"><div class="pred-icon"><i class="fas fa-bolt"></i></div><div class="pred-info"><h4>Lonjakan Energi</h4><p>Prediksi konsumsi naik 15% saat weekend</p><div class="pred-bar"><div class="pred-fill" style="width:65%"></div></div></div><span class="pred-confidence medium">65%</span></div>
+                    <div class="pred-item ws-clickable" onclick="showPredictionDetail(2)"><div class="pred-icon"><i class="fas fa-cloud-rain"></i></div><div class="pred-info"><h4>Cuaca Ekstrem</h4><p>Potensi hujan deras 3 hari lagi, siagakan drainase</p><div class="pred-bar"><div class="pred-fill" style="width:45%"></div></div></div><span class="pred-confidence low">45%</span></div>
+                    <div class="pred-item ws-clickable" onclick="showPredictionDetail(3)"><div class="pred-icon"><i class="fas fa-hospital"></i></div><div class="pred-info"><h4>Kapasitas RS</h4><p>RS Umum diprediksi 90% full pada akhir pekan</p><div class="pred-bar"><div class="pred-fill" style="width:90%"></div></div></div><span class="pred-confidence high">90%</span></div>
                 </div>
             </div>
-
             <div class="ai-card ai-anomalies">
-                <div class="ai-card-header">
-                    <h3><i class="fas fa-exclamation-triangle"></i> Anomaly Detection</h3>
-                    <span class="ai-badge alert">3 Alert</span>
-                </div>
+                <div class="ai-card-header"><h3><i class="fas fa-exclamation-triangle"></i> Anomaly Detection</h3><span class="ai-badge alert">3 Alert</span></div>
                 <div class="anomaly-list">
-                    <div class="anomaly-item critical">
-                        <div class="anomaly-dot"></div>
-                        <div class="anomaly-info">
-                            <h4>Kebocoran Air Terdeteksi</h4>
-                            <p>Zona 7 — Pipa utama menunjukkan penurunan tekanan 40%</p>
-                            <span>Terdeteksi 8 menit lalu</span>
-                        </div>
-                        <button class="anomaly-action">Investigasi</button>
-                    </div>
-                    <div class="anomaly-item warning">
-                        <div class="anomaly-dot"></div>
-                        <div class="anomaly-info">
-                            <h4>Konsumsi Energi Abnormal</h4>
-                            <p>Gedung Perkantoran B — Lonjakan 300% dari baseline</p>
-                            <span>Terdeteksi 23 menit lalu</span>
-                        </div>
-                        <button class="anomaly-action">Investigasi</button>
-                    </div>
-                    <div class="anomaly-item info">
-                        <div class="anomaly-dot"></div>
-                        <div class="anomaly-info">
-                            <h4>Pattern Lalu Lintas Baru</h4>
-                            <p>AI mendeteksi pola baru di persimpangan X</p>
-                            <span>Terdeteksi 1 jam lalu</span>
-                        </div>
-                        <button class="anomaly-action">Detail</button>
-                    </div>
+                    <div class="anomaly-item critical"><div class="anomaly-dot"></div><div class="anomaly-info"><h4>Kebocoran Air Terdeteksi</h4><p>Zona 7 — Pipa utama menunjukkan penurunan tekanan 40%</p><span>Terdeteksi 8 menit lalu</span></div><button class="anomaly-action" onclick="investigateAnomaly(this,'Kebocoran Air','Zona 7')">Investigasi</button></div>
+                    <div class="anomaly-item warning"><div class="anomaly-dot"></div><div class="anomaly-info"><h4>Konsumsi Energi Abnormal</h4><p>Gedung Perkantoran B — Lonjakan 300% dari baseline</p><span>Terdeteksi 23 menit lalu</span></div><button class="anomaly-action" onclick="investigateAnomaly(this,'Konsumsi Energi','Gedung B')">Investigasi</button></div>
+                    <div class="anomaly-item info"><div class="anomaly-dot"></div><div class="anomaly-info"><h4>Pattern Lalu Lintas Baru</h4><p>AI mendeteksi pola baru di persimpangan X</p><span>Terdeteksi 1 jam lalu</span></div><button class="anomaly-action" onclick="investigateAnomaly(this,'Pattern Lalu Lintas','Persimpangan X')">Detail</button></div>
                 </div>
             </div>
-
             <div class="ai-card ai-recommendations">
-                <div class="ai-card-header">
-                    <h3><i class="fas fa-lightbulb"></i> Rekomendasi AI</h3>
-                    <span class="ai-badge fresh">Baru</span>
-                </div>
+                <div class="ai-card-header"><h3><i class="fas fa-lightbulb"></i> Rekomendasi AI</h3><span class="ai-badge fresh">Baru</span></div>
                 <div class="recommendation-list">
-                    <div class="rec-item">
-                        <div class="rec-number">01</div>
-                        <div class="rec-text">
-                            <h4>Optimasi Sinyal Lalu Lintas</h4>
-                            <p>Ubah timing sinyal di 5 persimpangan untuk mengurangi kemacetan 18%</p>
-                        </div>
-                        <button class="rec-apply">Terapkan</button>
-                    </div>
-                    <div class="rec-item">
-                        <div class="rec-number">02</div>
-                        <div class="rec-text">
-                            <h4>Rute Pengangkutan Sampah</h4>
-                            <p>Optimalkan rute berdasarkan prediksi tingkat kefullan kontainer</p>
-                        </div>
-                        <button class="rec-apply">Terapkan</button>
-                    </div>
-                    <div class="rec-item">
-                        <div class="rec-number">03</div>
-                        <div class="rec-text">
-                            <h4>Penjadwalan Maintenance</h4>
-                            <p>Prediksi kerusakan lampu jalan di 12 titik — jadwalkan maintenance preventif</p>
-                        </div>
-                        <button class="rec-apply">Terapkan</button>
-                    </div>
+                    <div class="rec-item"><div class="rec-number">01</div><div class="rec-text"><h4>Optimasi Sinyal Lalu Lintas</h4><p>Ubah timing sinyal di 5 persimpangan untuk mengurangi kemacetan 18%</p></div><button class="rec-apply" onclick="applyRecommendation(this,'Optimasi Sinyal Lalu Lintas')">Terapkan</button></div>
+                    <div class="rec-item"><div class="rec-number">02</div><div class="rec-text"><h4>Rute Pengangkutan Sampah</h4><p>Optimalkan rute berdasarkan prediksi tingkat kefullan kontainer</p></div><button class="rec-apply" onclick="applyRecommendation(this,'Rute Pengangkutan Sampah')">Terapkan</button></div>
+                    <div class="rec-item"><div class="rec-number">03</div><div class="rec-text"><h4>Penjadwalan Maintenance</h4><p>Prediksi kerusakan lampu jalan di 12 titik — jadwalkan maintenance preventif</p></div><button class="rec-apply" onclick="applyRecommendation(this,'Penjadwalan Maintenance')">Terapkan</button></div>
                 </div>
             </div>
         </section>
-
-        <!-- AI Model Performance Chart -->
         <section class="charts-row">
-            <div class="chart-card" style="grid-column: span 2;">
-                <div class="chart-header">
-                    <div>
-                        <h3>🧠 AI Model Performance</h3>
-                        <p>Akurasi prediksi per minggu terakhir</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartAIPerformance"></canvas>
-                </div>
-            </div>
+            <div class="chart-card" style="grid-column:span 2;"><div class="chart-header"><div><h3>🧠 AI Model Performance</h3><p>Akurasi prediksi per minggu terakhir</p></div></div><div class="chart-body"><canvas id="chartAIPerformance"></canvas></div></div>
         </section>
     </div>
 
     <!-- ============================================ -->
-    <!-- PAGE: BLOCKCHAIN                              -->
+    <!-- PAGE: BLOCKCHAIN                             -->
     <!-- ============================================ -->
     <div class="page-content page-hidden" id="page-blockchain">
-        <div class="page-header">
-            <h1><i class="fas fa-link" style="color: #f59e0b;"></i> Blockchain Explorer</h1>
-            <p>Jelajahi rantai blok, verifikasi transaksi, dan monitor smart contract</p>
-        </div>
-
+        <div class="page-header"><h1><i class="fas fa-link" style="color:#f59e0b;"></i> Blockchain Explorer</h1><p>Jelajahi rantai blok, verifikasi transaksi, dan monitor smart contract</p></div>
         <section class="kpi-grid">
-            <div class="kpi-card kpi-blockchain">
-                <div class="kpi-icon"><i class="fas fa-cubes"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Total Blocks</span>
-                    <span class="kpi-value">1,284,567</span>
-                    <span class="kpi-change positive"><i class="fas fa-plus"></i> +142 hari ini</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left: 4px solid #f59e0b;">
-                <div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-exchange-alt"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Transaksi Hari Ini</span>
-                    <span class="kpi-value">3,842</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +12% vs kemarin</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left: 4px solid #f59e0b;">
-                <div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-gas-pump"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Hash Rate</span>
-                    <span class="kpi-value">2.4 TH/s</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> Stabil</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left: 4px solid #f59e0b;">
-                <div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-users"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Node Aktif</span>
-                    <span class="kpi-value">24</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> Semua Online</span>
-                </div>
-            </div>
+            <div class="kpi-card kpi-blockchain"><div class="kpi-icon"><i class="fas fa-cubes"></i></div><div class="kpi-info"><span class="kpi-label">Total Blocks</span><span class="kpi-value">1,284,567</span><span class="kpi-change positive"><i class="fas fa-plus"></i> +142 hari ini</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #f59e0b;"><div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-exchange-alt"></i></div><div class="kpi-info"><span class="kpi-label">Transaksi Hari Ini</span><span class="kpi-value">3,842</span><span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +12% vs kemarin</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #f59e0b;"><div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-gas-pump"></i></div><div class="kpi-info"><span class="kpi-label">Hash Rate</span><span class="kpi-value">2.4 TH/s</span><span class="kpi-change positive"><i class="fas fa-check"></i> Stabil</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #f59e0b;"><div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-users"></i></div><div class="kpi-info"><span class="kpi-label">Node Aktif</span><span class="kpi-value">24</span><span class="kpi-change positive"><i class="fas fa-check"></i> Semua Online</span></div></div>
         </section>
-
         <section class="blockchain-grid">
-            <div class="bc-card bc-transactions" style="grid-column: span 2;">
-                <div class="bc-card-header">
-                    <h3><i class="fas fa-exchange-alt"></i> Transaksi Terbaru</h3>
-                    <span class="bc-status online"><i class="fas fa-circle"></i> Live</span>
-                </div>
-                <div class="bc-tx-list" id="bcTxList2"></div>
-            </div>
-            <div class="bc-card bc-integrity">
-                <div class="bc-card-header">
-                    <h3><i class="fas fa-fingerprint"></i> Data Integrity</h3>
-                </div>
-                <div class="integrity-chart">
-                    <canvas id="chartIntegrity2"></canvas>
-                </div>
-                <div class="integrity-stats">
-                    <div class="int-stat">
-                        <span class="int-label">Verifikasi</span>
-                        <span class="int-value">100%</span>
-                    </div>
-                    <div class="int-stat">
-                        <span class="int-label">Tamper Proof</span>
-                        <span class="int-value">✓ Aman</span>
-                    </div>
-                    <div class="int-stat">
-                        <span class="int-label">Hash Rate</span>
-                        <span class="int-value">2.4 TH/s</span>
-                    </div>
-                </div>
-            </div>
+            <div class="bc-card bc-transactions" style="grid-column:span 2;"><div class="bc-card-header"><h3><i class="fas fa-exchange-alt"></i> Transaksi Terbaru</h3><span class="bc-status online"><i class="fas fa-circle"></i> Live</span></div><div class="bc-tx-list" id="bcTxList2"></div></div>
+            <div class="bc-card bc-integrity"><div class="bc-card-header"><h3><i class="fas fa-fingerprint"></i> Data Integrity</h3></div><div class="integrity-chart"><canvas id="chartIntegrity2"></canvas></div><div class="integrity-stats"><div class="int-stat"><span class="int-label">Verifikasi</span><span class="int-value">100%</span></div><div class="int-stat"><span class="int-label">Tamper Proof</span><span class="int-value">✓ Aman</span></div><div class="int-stat"><span class="int-label">Hash Rate</span><span class="int-value">2.4 TH/s</span></div></div></div>
         </section>
-
         <section class="blockchain-grid" style="margin-top:20px;">
-            <div class="bc-card bc-contracts" style="grid-column: span 3;">
-                <div class="bc-card-header">
-                    <h3><i class="fas fa-file-contract"></i> Smart Contracts Aktif</h3>
-                    <span class="bc-badge">12 Kontrak</span>
-                </div>
-                <div class="contract-list" id="contractList2" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;"></div>
-            </div>
+            <div class="bc-card bc-contracts" style="grid-column:span 3;"><div class="bc-card-header"><h3><i class="fas fa-file-contract"></i> Smart Contracts Aktif</h3><span class="bc-badge">12 Kontrak</span></div><div class="contract-list" id="contractList2" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;"></div></div>
         </section>
     </div>
 
     <!-- ============================================ -->
-    <!-- PAGE: LALU LINTAS                             -->
+    <!-- PAGE: LALU LINTAS                            -->
     <!-- ============================================ -->
     <div class="page-content page-hidden" id="page-traffic">
-        <div class="page-header">
-            <h1><i class="fas fa-traffic-light" style="color: #ef4444;"></i> Monitoring Lalu Lintas</h1>
-            <p>AI-powered traffic management & real-time monitoring</p>
-        </div>
-
+        <div class="page-header"><h1><i class="fas fa-traffic-light" style="color:#ef4444;"></i> Monitoring Lalu Lintas</h1><p>AI-powered traffic management & real-time monitoring</p></div>
         <section class="kpi-grid">
-            <div class="kpi-card kpi-traffic">
-                <div class="kpi-icon"><i class="fas fa-car"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Kepadatan Rata-rata</span>
-                    <span class="kpi-value">84.2%</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-down"></i> 3.1% vs kemarin</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #ef4444;">
-                <div class="kpi-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-road"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Jalan Ramai</span>
-                    <span class="kpi-value">12 / 48</span>
-                    <span class="kpi-change negative"><i class="fas fa-arrow-up"></i> +3 vs jam lalu</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #ef4444;">
-                <div class="kpi-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-signal"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Sinyal Aktif</span>
-                    <span class="kpi-value">156</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> 100% Online</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #ef4444;">
-                <div class="kpi-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-ambulance"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Green Wave Aktif</span>
-                    <span class="kpi-value">3 Rute</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> Ambulans & Damkar</span>
-                </div>
-            </div>
+            <div class="kpi-card kpi-traffic"><div class="kpi-icon"><i class="fas fa-car"></i></div><div class="kpi-info"><span class="kpi-label">Kepadatan Rata-rata</span><span class="kpi-value">84.2%</span><span class="kpi-change positive"><i class="fas fa-arrow-down"></i> 3.1% vs kemarin</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #ef4444;"><div class="kpi-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-road"></i></div><div class="kpi-info"><span class="kpi-label">Jalan Ramai</span><span class="kpi-value">12 / 48</span><span class="kpi-change negative"><i class="fas fa-arrow-up"></i> +3 vs jam lalu</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #ef4444;"><div class="kpi-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-signal"></i></div><div class="kpi-info"><span class="kpi-label">Sinyal Aktif</span><span class="kpi-value">156</span><span class="kpi-change positive"><i class="fas fa-check"></i> 100% Online</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #ef4444;"><div class="kpi-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-ambulance"></i></div><div class="kpi-info"><span class="kpi-label">Green Wave Aktif</span><span class="kpi-value">3 Rute</span><span class="kpi-change positive"><i class="fas fa-check"></i> Ambulans & Damkar</span></div></div>
         </section>
-
         <section class="charts-row">
-            <div class="chart-card">
-                <div class="chart-header">
-                    <div>
-                        <h3>🚗 Kepadatan per Koridor</h3>
-                        <p>Level kepadatan real-time per koridor utama</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartTrafficCorridor"></canvas>
-                </div>
-            </div>
-            <div class="chart-card">
-                <div class="chart-header">
-                    <div>
-                        <h3> Tren Kecelakaan</h3>
-                        <p>Data kecelakaan 6 bulan terakhir</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartAccident"></canvas>
-                </div>
-            </div>
+            <div class="chart-card"><div class="chart-header"><div><h3>🚗 Kepadatan per Koridor</h3></div></div><div class="chart-body"><canvas id="chartTrafficCorridor"></canvas></div></div>
+            <div class="chart-card"><div class="chart-header"><div><h3> Tren Kecelakaan</h3></div></div><div class="chart-body"><canvas id="chartAccident"></canvas></div></div>
         </section>
     </div>
 
     <!-- ============================================ -->
-    <!-- PAGE: ENERGI                                  -->
+    <!-- PAGE: ENERGI                                 -->
     <!-- ============================================ -->
     <div class="page-content page-hidden" id="page-energy">
-        <div class="page-header">
-            <h1><i class="fas fa-bolt" style="color: #f59e0b;"></i> Manajemen Energi</h1>
-            <p>Smart grid monitoring & AI-powered load balancing</p>
-        </div>
-
+        <div class="page-header"><h1><i class="fas fa-bolt" style="color:#f59e0b;"></i> Manajemen Energi</h1><p>Smart grid monitoring & AI-powered load balancing</p></div>
         <section class="kpi-grid">
-            <div class="kpi-card kpi-energy">
-                <div class="kpi-icon"><i class="fas fa-bolt"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Total Konsumsi</span>
-                    <span class="kpi-value">4.8 GW</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-down"></i> 5.2% vs kemarin</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #f59e0b;">
-                <div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-solar-panel"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Solar Output</span>
-                    <span class="kpi-value">1.2 GW</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +8% vs kemarin</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #f59e0b;">
-                <div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-wind"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Wind Output</span>
-                    <span class="kpi-value">0.4 GW</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +3% vs kemarin</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #f59e0b;">
-                <div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-percentage"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Efisiensi Grid</span>
-                    <span class="kpi-value">94.2%</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> Optimal</span>
-                </div>
-            </div>
+            <div class="kpi-card kpi-energy"><div class="kpi-icon"><i class="fas fa-bolt"></i></div><div class="kpi-info"><span class="kpi-label">Total Konsumsi</span><span class="kpi-value">4.8 GW</span><span class="kpi-change positive"><i class="fas fa-arrow-down"></i> 5.2% vs kemarin</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #f59e0b;"><div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-solar-panel"></i></div><div class="kpi-info"><span class="kpi-label">Solar Output</span><span class="kpi-value">1.2 GW</span><span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +8% vs kemarin</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #f59e0b;"><div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-wind"></i></div><div class="kpi-info"><span class="kpi-label">Wind Output</span><span class="kpi-value">0.4 GW</span><span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +3% vs kemarin</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #f59e0b;"><div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-percentage"></i></div><div class="kpi-info"><span class="kpi-label">Efisiensi Grid</span><span class="kpi-value">94.2%</span><span class="kpi-change positive"><i class="fas fa-check"></i> Optimal</span></div></div>
         </section>
-
         <section class="charts-row">
-            <div class="chart-card" style="grid-column: span 2;">
-                <div class="chart-header">
-                    <div>
-                        <h3> Distribusi Energi per Sektor</h3>
-                        <p>Konsumsi energi per sektor kota</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartEnergySector"></canvas>
-                </div>
-            </div>
+            <div class="chart-card" style="grid-column:span 2;"><div class="chart-header"><div><h3>🔌 Distribusi Energi per Sektor</h3></div></div><div class="chart-body"><canvas id="chartEnergySector"></canvas></div></div>
         </section>
     </div>
 
     <!-- ============================================ -->
-    <!-- PAGE: LINGKUNGAN                              -->
+    <!-- PAGE: LINGKUNGAN                             -->
     <!-- ============================================ -->
     <div class="page-content page-hidden" id="page-environment">
-        <div class="page-header">
-            <h1><i class="fas fa-leaf" style="color: #22c55e;"></i> Lingkungan & Iklim</h1>
-            <p>Monitoring kualitas udara, air, kebisingan, dan keanekaragaman hayati</p>
-        </div>
-
+        <div class="page-header"><h1><i class="fas fa-leaf" style="color:#22c55e;"></i> Lingkungan & Iklim</h1><p>Monitoring kualitas udara, air, kebisingan, dan keanekaragaman hayati</p></div>
         <section class="kpi-grid">
-            <div class="kpi-card kpi-air">
-                <div class="kpi-icon"><i class="fas fa-wind"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">AQI (Air Quality Index)</span>
-                    <span class="kpi-value">42</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> Baik</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #22c55e;">
-                <div class="kpi-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-thermometer-half"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Suhu Rata-rata</span>
-                    <span class="kpi-value">29°C</span>
-                    <span class="kpi-change negative"><i class="fas fa-arrow-up"></i> +1°C vs normal</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #22c55e;">
-                <div class="kpi-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-tint"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Kelembaban</span>
-                    <span class="kpi-value">74%</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> Normal</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #22c55e;">
-                <div class="kpi-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-volume-down"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Kebisingan</span>
-                    <span class="kpi-value">58 dB</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> Dalam batas</span>
-                </div>
-            </div>
+            <div class="kpi-card kpi-air"><div class="kpi-icon"><i class="fas fa-wind"></i></div><div class="kpi-info"><span class="kpi-label">AQI (Air Quality Index)</span><span class="kpi-value">42</span><span class="kpi-change positive"><i class="fas fa-check"></i> Baik</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #22c55e;"><div class="kpi-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-thermometer-half"></i></div><div class="kpi-info"><span class="kpi-label">Suhu Rata-rata</span><span class="kpi-value">29°C</span><span class="kpi-change negative"><i class="fas fa-arrow-up"></i> +1°C vs normal</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #22c55e;"><div class="kpi-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-tint"></i></div><div class="kpi-info"><span class="kpi-label">Kelembaban</span><span class="kpi-value">74%</span><span class="kpi-change positive"><i class="fas fa-check"></i> Normal</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #22c55e;"><div class="kpi-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-volume-down"></i></div><div class="kpi-info"><span class="kpi-label">Kebisingan</span><span class="kpi-value">58 dB</span><span class="kpi-change positive"><i class="fas fa-check"></i> Dalam batas</span></div></div>
         </section>
-
         <section class="charts-row">
-            <div class="chart-card" style="grid-column: span 2;">
-                <div class="chart-header">
-                    <div>
-                        <h3>🌿 Tren Kualitas Udara (AQI)</h3>
-                        <p>Indeks kualitas udara 6 bulan terakhir</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartAQI"></canvas>
-                </div>
-            </div>
+            <div class="chart-card" style="grid-column:span 2;"><div class="chart-header"><div><h3>🌿 Tren Kualitas Udara (AQI)</h3></div></div><div class="chart-body"><canvas id="chartAQI"></canvas></div></div>
         </section>
     </div>
 
     <!-- ============================================ -->
-    <!-- PAGE: KEAMANAN                                -->
+    <!-- PAGE: KEAMANAN                               -->
     <!-- ============================================ -->
     <div class="page-content page-hidden" id="page-public-safety">
-        <div class="page-header">
-            <h1><i class="fas fa-shield-alt" style="color: #6366f1;"></i> Keamanan Publik</h1>
-            <p>Sistem keamanan terintegrasi — CCTV, patroli, dan respons darurat</p>
-        </div>
-
+        <div class="page-header"><h1><i class="fas fa-shield-alt" style="color:#6366f1;"></i> Keamanan Publik</h1><p>Sistem keamanan terintegrasi — CCTV, patroli, dan respons darurat</p></div>
         <section class="kpi-grid">
-            <div class="kpi-card kpi-blockchain">
-                <div class="kpi-icon"><i class="fas fa-video"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">CCTV Aktif</span>
-                    <span class="kpi-value">1,247</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> 99.2% Online</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #6366f1;">
-                <div class="kpi-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-car-side"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Patroli Aktif</span>
-                    <span class="kpi-value">38</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> Semua zona</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #6366f1;">
-                <div class="kpi-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-phone-alt"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Panggilan Darurat</span>
-                    <span class="kpi-value">12</span>
-                    <span class="kpi-change negative"><i class="fas fa-arrow-down"></i> -8% vs kemarin</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #6366f1;">
-                <div class="kpi-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-clock"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Avg. Response Time</span>
-                    <span class="kpi-value">7 min</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-down"></i> -2 min vs bulan lalu</span>
-                </div>
-            </div>
+            <div class="kpi-card kpi-blockchain"><div class="kpi-icon"><i class="fas fa-video"></i></div><div class="kpi-info"><span class="kpi-label">CCTV Aktif</span><span class="kpi-value">1,247</span><span class="kpi-change positive"><i class="fas fa-check"></i> 99.2% Online</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #6366f1;"><div class="kpi-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-car-side"></i></div><div class="kpi-info"><span class="kpi-label">Patroli Aktif</span><span class="kpi-value">38</span><span class="kpi-change positive"><i class="fas fa-check"></i> Semua zona</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #6366f1;"><div class="kpi-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-phone-alt"></i></div><div class="kpi-info"><span class="kpi-label">Panggilan Darurat</span><span class="kpi-value">12</span><span class="kpi-change negative"><i class="fas fa-arrow-down"></i> -8% vs kemarin</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #6366f1;"><div class="kpi-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-clock"></i></div><div class="kpi-info"><span class="kpi-label">Avg. Response Time</span><span class="kpi-value">7 min</span><span class="kpi-change positive"><i class="fas fa-arrow-down"></i> -2 min vs bulan lalu</span></div></div>
         </section>
-
         <section class="charts-row">
-            <div class="chart-card" style="grid-column: span 2;">
-                <div class="chart-header">
-                    <div>
-                        <h3>️ Insiden per Zona</h3>
-                        <p>Jumlah insiden keamanan per zona kota</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartSafetyZone"></canvas>
-                </div>
-            </div>
+            <div class="chart-card" style="grid-column:span 2;"><div class="chart-header"><div><h3>🗺️ Insiden per Zona</h3></div></div><div class="chart-body"><canvas id="chartSafetyZone"></canvas></div></div>
         </section>
     </div>
 
     <!-- ============================================ -->
-    <!-- PAGE: WARGA                                   -->
+    <!-- PAGE: WARGA                                  -->
     <!-- ============================================ -->
     <div class="page-content page-hidden" id="page-citizens">
-        <div class="page-header">
-            <h1><i class="fas fa-users" style="color: #a855f7;"></i> Layanan Warga</h1>
-            <p>Portal layanan publik — pengaduan, perizinan, dan partisipasi warga</p>
-        </div>
-
+        <div class="page-header"><h1><i class="fas fa-users" style="color:#a855f7;"></i> Layanan Warga</h1><p>Portal layanan publik — pengaduan, perizinan, dan partisipasi warga</p></div>
         <section class="kpi-grid">
-            <div class="kpi-card" style="border-left:4px solid #a855f7;">
-                <div class="kpi-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-users"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Total Penduduk</span>
-                    <span class="kpi-value">1.24 Juta</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +0.8% YoY</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #a855f7;">
-                <div class="kpi-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-comments"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Pengaduan Bulan Ini</span>
-                    <span class="kpi-value">842</span>
-                    <span class="kpi-change positive"><i class="fas fa-check"></i> 94% terselesaikan</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #a855f7;">
-                <div class="kpi-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-file-signature"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Perizinan Online</span>
-                    <span class="kpi-value">1,247</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +15% vs bulan lalu</span>
-                </div>
-            </div>
-            <div class="kpi-card" style="border-left:4px solid #a855f7;">
-                <div class="kpi-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-star"></i></div>
-                <div class="kpi-info">
-                    <span class="kpi-label">Kepuasan Warga</span>
-                    <span class="kpi-value">4.6 / 5</span>
-                    <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +0.2 vs bulan lalu</span>
-                </div>
-            </div>
+            <div class="kpi-card" style="border-left:4px solid #a855f7;"><div class="kpi-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-users"></i></div><div class="kpi-info"><span class="kpi-label">Total Penduduk</span><span class="kpi-value">1.24 Juta</span><span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +0.8% YoY</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #a855f7;"><div class="kpi-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-comments"></i></div><div class="kpi-info"><span class="kpi-label">Pengaduan Bulan Ini</span><span class="kpi-value">842</span><span class="kpi-change positive"><i class="fas fa-check"></i> 94% terselesaikan</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #a855f7;"><div class="kpi-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-file-signature"></i></div><div class="kpi-info"><span class="kpi-label">Perizinan Online</span><span class="kpi-value">1,247</span><span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +15% vs bulan lalu</span></div></div>
+            <div class="kpi-card" style="border-left:4px solid #a855f7;"><div class="kpi-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-star"></i></div><div class="kpi-info"><span class="kpi-label">Kepuasan Warga</span><span class="kpi-value">4.6 / 5</span><span class="kpi-change positive"><i class="fas fa-arrow-up"></i> +0.2 vs bulan lalu</span></div></div>
         </section>
-
         <section class="charts-row">
-            <div class="chart-card">
-                <div class="chart-header">
-                    <div>
-                        <h3> Pengaduan per Kategori</h3>
-                        <p>Distribusi pengaduan warga per kategori</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartComplaint"></canvas>
-                </div>
-            </div>
-            <div class="chart-card">
-                <div class="chart-header">
-                    <div>
-                        <h3>📈 Tren Perizinan</h3>
-                        <p>Jumlah perizinan online 6 bulan terakhir</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartPermit"></canvas>
-                </div>
-            </div>
+            <div class="chart-card"><div class="chart-header"><div><h3>📋 Pengaduan per Kategori</h3></div></div><div class="chart-body"><canvas id="chartComplaint"></canvas></div></div>
+            <div class="chart-card"><div class="chart-header"><div><h3>📈 Tren Perizinan</h3></div></div><div class="chart-body"><canvas id="chartPermit"></canvas></div></div>
         </section>
     </div>
 
     <!-- ============================================ -->
-    <!-- PAGE: LAPORAN                                 -->
+    <!-- PAGE: LAPORAN                                -->
     <!-- ============================================ -->
     <div class="page-content page-hidden" id="page-reports">
-        <div class="page-header">
-            <h1><i class="fas fa-chart-bar" style="color: #3b82f6;"></i> Laporan & Analitik</h1>
-            <p>Laporan komprehensif kinerja kota berbasis data real-time</p>
-        </div>
-
+        <div class="page-header"><h1><i class="fas fa-chart-bar" style="color:#3b82f6;"></i> Laporan & Analitik</h1><p>Laporan komprehensif kinerja kota berbasis data real-time</p></div>
         <section class="charts-row">
-            <div class="chart-card">
-                <div class="chart-header">
-                    <div>
-                        <h3>📊 Kinerja Kota per Sektor</h3>
-                        <p>Skor kinerja keseluruhan per sektor</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartPerformance"></canvas>
-                </div>
-            </div>
-            <div class="chart-card">
-                <div class="chart-header">
-                    <div>
-                        <h3> Tren Anggaran</h3>
-                        <p>Alokasi vs realisasi anggaran</p>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="chartBudget"></canvas>
-                </div>
-            </div>
+            <div class="chart-card"><div class="chart-header"><div><h3>📊 Kinerja Kota per Sektor</h3></div></div><div class="chart-body"><canvas id="chartPerformance"></canvas></div></div>
+            <div class="chart-card"><div class="chart-header"><div><h3>💰 Tren Anggaran</h3></div></div><div class="chart-body"><canvas id="chartBudget"></canvas></div></div>
         </section>
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn-save" onclick="generateReport('pdf')"><i class="fas fa-file-pdf"></i> Export PDF</button>
+            <button class="btn-save" style="background:#3b82f6;" onclick="generateReport('excel')"><i class="fas fa-file-excel"></i> Export Excel</button>
+            <button class="btn-save" style="background:#10b981;" onclick="generateReport('print')"><i class="fas fa-print"></i> Cetak Laporan</button>
+            <button class="btn-save" style="background:#f59e0b;" onclick="generateReport('email')"><i class="fas fa-envelope"></i> Kirim via Email</button>
+        </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="dashboard-footer">
-        <div class="footer-left">
-            <p>© 2026 SmartCity Command Center — AI & Blockchain Powered</p>
+    <!-- ============================================ -->
+    <!-- PAGE: NOTIFIKASI                             -->
+    <!-- ============================================ -->
+    <div class="page-content page-hidden" id="page-notifications">
+        <div class="page-header"><h1><i class="fas fa-bell" style="color:#f59e0b;"></i> Pusat Notifikasi</h1><p>Semua pemberitahuan dari sistem Smart City</p></div>
+        <div class="notif-center-controls">
+            <div class="notif-tabs">
+                <button class="notif-tab active" data-filter="all">Semua (24)</button>
+                <button class="notif-tab" data-filter="ai"><i class="fas fa-brain"></i> AI (8)</button>
+                <button class="notif-tab" data-filter="bc"><i class="fas fa-link"></i> Blockchain (5)</button>
+                <button class="notif-tab" data-filter="system"><i class="fas fa-cog"></i> Sistem (6)</button>
+                <button class="notif-tab" data-filter="alert"><i class="fas fa-exclamation"></i> Alert (5)</button>
+            </div>
+            <div class="notif-actions">
+                <button class="btn-clear" onclick="clearAllNotifications()"><i class="fas fa-trash-alt"></i> Hapus Semua</button>
+                <button class="btn-read" onclick="markAllRead()"><i class="fas fa-check-double"></i> Tandai Dibaca</button>
+            </div>
         </div>
-        <div class="footer-right">
-            <span>v3.2.1</span>
-            <span class="footer-sep">|</span>
-            <span>Latency: <strong id="latency">12ms</strong></span>
-            <span class="footer-sep">|</span>
-            <span>Blockchain: <strong id="bcStatus">Synced ✓</strong></span>
-        </div>
-    </footer>
+        <div class="notif-center-list" id="notifCenterList"></div>
+        <div class="notif-center-empty" id="notifCenterEmpty" style="display:none;"><i class="fas fa-bell-slash"></i><h3>Tidak ada notifikasi</h3><p>Semua notifikasi sudah dibersihkan</p></div>
+    </div>
 
+    <!-- ============================================ -->
+    <!-- PAGE: PENGATURAN                             -->
+    <!-- ============================================ -->
+    <div class="page-content page-hidden" id="page-settings">
+        <div class="page-header"><h1><i class="fas fa-cog" style="color:#6366f1;"></i> Pengaturan Sistem</h1><p>Konfigurasi dashboard, notifikasi, keamanan, dan integrasi</p></div>
+        <div class="settings-layout">
+            <div class="settings-nav">
+                <a href="#" class="settings-nav-item active" data-settings="general"><i class="fas fa-sliders-h"></i> Umum</a>
+                <a href="#" class="settings-nav-item" data-settings="notifications-set"><i class="fas fa-bell"></i> Notifikasi</a>
+                <a href="#" class="settings-nav-item" data-settings="security"><i class="fas fa-lock"></i> Keamanan</a>
+                <a href="#" class="settings-nav-item" data-settings="appearance"><i class="fas fa-palette"></i> Tampilan</a>
+                <a href="#" class="settings-nav-item" data-settings="integrations"><i class="fas fa-plug"></i> Integrasi</a>
+                <a href="#" class="settings-nav-item" data-settings="data"><i class="fas fa-database"></i> Data & Backup</a>
+            </div>
+            <div class="settings-content">
+                <div class="settings-panel active" id="settings-general">
+                    <h3><i class="fas fa-sliders-h"></i> Pengaturan Umum</h3>
+                    <div class="setting-group"><h4>Nama Kota</h4><input type="text" class="setting-input" id="cityName" value="Kota Nusantara" placeholder="Nama kota"></div>
+                    <div class="setting-group"><h4>Zona Waktu</h4><select class="setting-input" id="timezone"><option selected>WIB (UTC+7)</option><option>WITA (UTC+8)</option><option>WIT (UTC+9)</option></select></div>
+                    <div class="setting-group"><h4>Bahasa</h4><select class="setting-input" id="language"><option selected>Bahasa Indonesia</option><option>English</option><option>日本語</option></select></div>
+                    <div class="setting-group"><h4>Interval Update Data</h4><div class="setting-slider"><input type="range" min="1" max="60" value="5" class="setting-range" id="updateInterval"><span class="setting-range-value" id="updateIntervalValue">5 detik</span></div></div>
+                    <div class="setting-group"><h4>Auto Refresh Dashboard</h4><label class="toggle-switch"><input type="checkbox" checked id="autoRefresh"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-group"><h4>Mode Hemat Data</h4><label class="toggle-switch"><input type="checkbox" id="dataSaver"><span class="toggle-slider"></span></label></div>
+                    <button class="btn-save" onclick="saveSettings('general')"><i class="fas fa-save"></i> Simpan Perubahan</button>
+                </div>
+                <div class="settings-panel" id="settings-notifications-set">
+                    <h3><i class="fas fa-bell"></i> Pengaturan Notifikasi</h3>
+                    <div class="setting-group"><h4>Notifikasi Push</h4><label class="toggle-switch"><input type="checkbox" checked id="pushNotif"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-group"><h4>Notifikasi Email</h4><label class="toggle-switch"><input type="checkbox" checked id="emailNotif"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-group"><h4>Notifikasi SMS</h4><label class="toggle-switch"><input type="checkbox" id="smsNotif"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-group"><h4>Email Notifikasi</h4><input type="email" class="setting-input" id="notifEmail" value="admin@smartcity.go.id"></div>
+                    <div class="setting-group"><h4>Nomor Telepon</h4><input type="tel" class="setting-input" id="notifPhone" value="+62 812-3456-7890"></div>
+                    <div class="setting-group"><h4>AI Alert Threshold</h4><div class="setting-slider"><input type="range" min="0" max="100" value="75" class="setting-range" id="aiThreshold"><span class="setting-range-value" id="aiThresholdValue">75%</span></div></div>
+                    <div class="setting-group"><h4>Suara Notifikasi</h4><label class="toggle-switch"><input type="checkbox" checked id="notifSound"><span class="toggle-slider"></span></label></div>
+                    <button class="btn-save" onclick="saveSettings('notifications')"><i class="fas fa-save"></i> Simpan Perubahan</button>
+                </div>
+                <div class="settings-panel" id="settings-security">
+                    <h3><i class="fas fa-lock"></i> Pengaturan Keamanan</h3>
+                    <div class="setting-group"><h4>Autentikasi 2 Faktor (2FA)</h4><label class="toggle-switch"><input type="checkbox" checked id="twoFactor"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-group"><h4>Metode 2FA</h4><select class="setting-input" id="twoFAMethod"><option selected>Authenticator App</option><option>SMS</option><option>Email</option></select></div>
+                    <div class="setting-group"><h4>Password Saat Ini</h4><input type="password" class="setting-input" id="currentPass" placeholder="Password saat ini"></div>
+                    <div class="setting-group"><h4>Password Baru</h4><input type="password" class="setting-input" id="newPass" placeholder="Password baru"></div>
+                    <div class="setting-group"><h4>Konfirmasi Password Baru</h4><input type="password" class="setting-input" id="confirmPass" placeholder="Konfirmasi password baru"></div>
+                    <div class="setting-group"><h4>Sesi Aktif</h4><div class="active-sessions">
+                        <div class="session-item"><i class="fas fa-desktop"></i><div><strong>Chrome — Windows 11</strong><span>Jakarta, Indonesia • Aktif sekarang</span></div><span class="session-badge current">Saat Ini</span></div>
+                        <div class="session-item"><i class="fas fa-mobile-alt"></i><div><strong>Safari — iPhone 15</strong><span>Jakarta, Indonesia • 2 jam lalu</span></div><button class="session-revoke" onclick="revokeSession(this)">Cabut</button></div>
+                    </div></div>
+                    <div class="setting-group"><h4>Blockchain Verification</h4><label class="toggle-switch"><input type="checkbox" checked id="bcVerify"><span class="toggle-slider"></span></label><small style="color:var(--text-light);margin-top:4px;display:block;">Verifikasi semua transaksi kritis melalui blockchain</small></div>
+                    <button class="btn-save" onclick="saveSettings('security')"><i class="fas fa-save"></i> Simpan Perubahan</button>
+                </div>
+                <div class="settings-panel" id="settings-appearance">
+                    <h3><i class="fas fa-palette"></i> Pengaturan Tampilan</h3>
+                    <div class="setting-group"><h4>Tema</h4><div class="theme-options">
+                        <label class="theme-option"><input type="radio" name="theme" value="light" checked><div class="theme-preview light"><div class="theme-preview-header"></div><div class="theme-preview-sidebar"></div><div class="theme-preview-content"></div></div><span>Terang</span></label>
+                        <label class="theme-option"><input type="radio" name="theme" value="dark"><div class="theme-preview dark"><div class="theme-preview-header"></div><div class="theme-preview-sidebar"></div><div class="theme-preview-content"></div></div><span>Gelap</span></label>
+                        <label class="theme-option"><input type="radio" name="theme" value="auto"><div class="theme-preview auto"><div class="theme-preview-header"></div><div class="theme-preview-sidebar"></div><div class="theme-preview-content"></div></div><span>Auto</span></label>
+                    </div></div>
+                    <div class="setting-group"><h4>Warna Aksen</h4><div class="color-options">
+                        <button class="color-option active" style="--accent:#6366f1" onclick="changeAccentColor('#6366f1',this)"></button>
+                        <button class="color-option" style="--accent:#ec4899" onclick="changeAccentColor('#ec4899',this)"></button>
+                        <button class="color-option" style="--accent:#06b6d4" onclick="changeAccentColor('#06b6d4',this)"></button>
+                        <button class="color-option" style="--accent:#10b981" onclick="changeAccentColor('#10b981',this)"></button>
+                        <button class="color-option" style="--accent:#f59e0b" onclick="changeAccentColor('#f59e0b',this)"></button>
+                        <button class="color-option" style="--accent:#ef4444" onclick="changeAccentColor('#ef4444',this)"></button>
+                    </div></div>
+                    <div class="setting-group"><h4>Ukuran Font</h4><div class="setting-slider"><input type="range" min="12" max="18" value="14" class="setting-range" id="fontSize"><span class="setting-range-value" id="fontSizeValue">14px</span></div></div>
+                    <div class="setting-group"><h4>Animasi Transisi</h4><label class="toggle-switch"><input type="checkbox" checked id="animations"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-group"><h4>Sidebar Compact</h4><label class="toggle-switch"><input type="checkbox" id="compactSidebar"><span class="toggle-slider"></span></label></div>
+                    <button class="btn-save" onclick="saveSettings('appearance')"><i class="fas fa-save"></i> Simpan Perubahan</button>
+                </div>
+                <div class="settings-panel" id="settings-integrations">
+                    <h3><i class="fas fa-plug"></i> Integrasi & API</h3>
+                    <div class="integration-list">
+                        <div class="integration-item connected"><div class="integration-icon" style="background:rgba(6,182,212,0.1);color:#06b6d4;"><i class="fas fa-brain"></i></div><div class="integration-info"><h4>AI Engine</h4><p>Neural Network v3.2 — Connected</p></div><span class="integration-status connected">● Connected</span></div>
+                        <div class="integration-item connected"><div class="integration-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-link"></i></div><div class="integration-info"><h4>Blockchain Node</h4><p>Ethereum-based v2.1 — Connected</p></div><span class="integration-status connected">● Connected</span></div>
+                        <div class="integration-item connected"><div class="integration-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-wifi"></i></div><div class="integration-info"><h4>IoT Gateway</h4><p>MQTT Broker — 2,847 devices</p></div><span class="integration-status connected">● Connected</span></div>
+                        <div class="integration-item" id="intCloud"><div class="integration-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-cloud"></i></div><div class="integration-info"><h4>Cloud Storage</h4><p>AWS S3 — Not connected</p></div><button class="btn-connect" onclick="connectIntegration(this,'Cloud Storage','AWS S3')">Connect</button></div>
+                        <div class="integration-item" id="intMap"><div class="integration-icon" style="background:rgba(168,85,247,0.1);color:#a855f7;"><i class="fas fa-map"></i></div><div class="integration-info"><h4>GIS Mapping</h4><p>Mapbox — Not connected</p></div><button class="btn-connect" onclick="connectIntegration(this,'GIS Mapping','Mapbox')">Connect</button></div>
+                        <div class="integration-item" id="intEmail"><div class="integration-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-envelope"></i></div><div class="integration-info"><h4>Email Service</h4><p>SMTP — Not connected</p></div><button class="btn-connect" onclick="connectIntegration(this,'Email Service','SMTP')">Connect</button></div>
+                    </div>
+                    <div class="setting-group" style="margin-top:20px;"><h4>API Key</h4><div class="api-key-display"><code id="apiKeyCode">sk-sc-xxxxxxxxxxxxxxxxxxxxxxxxxxxx</code><button class="btn-copy" onclick="copyApiKey()"><i class="fas fa-copy"></i> Copy</button></div></div>
+                </div>
+                <div class="settings-panel" id="settings-data">
+                    <h3><i class="fas fa-database"></i> Data & Backup</h3>
+                    <div class="data-stats">
+                        <div class="data-stat-card"><i class="fas fa-database"></i><div><span class="data-stat-label">Total Data</span><span class="data-stat-value">2.4 TB</span></div></div>
+                        <div class="data-stat-card"><i class="fas fa-chart-line"></i><div><span class="data-stat-label">Records/Bulan</span><span class="data-stat-value">14.2M</span></div></div>
+                        <div class="data-stat-card"><i class="fas fa-clock"></i><div><span class="data-stat-label">Last Backup</span><span class="data-stat-value" id="lastBackup">2 jam lalu</span></div></div>
+                        <div class="data-stat-card"><i class="fas fa-shield-alt"></i><div><span class="data-stat-label">Blockchain Blocks</span><span class="data-stat-value">1.28M</span></div></div>
+                    </div>
+                    <div class="setting-group"><h4>Auto Backup</h4><label class="toggle-switch"><input type="checkbox" checked id="autoBackup"><span class="toggle-slider"></span></label></div>
+                    <div class="setting-group"><h4>Frekuensi Backup</h4><select class="setting-input" id="backupFreq"><option>Setiap 6 jam</option><option selected>Setiap 12 jam</option><option>Setiap hari</option><option>Setiap minggu</option></select></div>
+                    <div class="setting-group"><h4>Retensi Data</h4><select class="setting-input" id="dataRetention"><option>30 hari</option><option selected>90 hari</option><option>180 hari</option><option>1 tahun</option><option>Tanpa batas</option></select></div>
+                    <div class="data-actions">
+                        <button class="btn-backup" onclick="performBackup()"><i class="fas fa-download"></i> Backup Sekarang</button>
+                        <button class="btn-export" onclick="exportData()"><i class="fas fa-file-export"></i> Export Data</button>
+                        <button class="btn-danger" onclick="confirmDeleteOldData()"><i class="fas fa-exclamation-triangle"></i> Hapus Data Lama</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAGE: PROFILE                                -->
+    <!-- ============================================ -->
+    <div class="page-content page-hidden" id="page-profile">
+        <div class="page-header"><h1><i class="fas fa-user-circle" style="color:#a855f7;"></i> Profile Admin</h1><p>Kelola informasi profil dan preferensi akun</p></div>
+        <div class="profile-layout">
+            <div class="profile-card">
+                <div class="profile-cover"><div class="profile-cover-pattern"></div></div>
+                <div class="profile-avatar-section">
+                    <div class="profile-avatar-large">
+                        <img src="https://ui-avatars.com/api/?name=Admin+Kota&background=6366f1&color=fff&size=120" alt="Admin" id="profileAvatar">
+                        <button class="avatar-edit" onclick="changeAvatar()"><i class="fas fa-camera"></i></button>
+                    </div>
+                    <div class="profile-name-section">
+                        <h2 id="profileDisplayName">Budi Santoso</h2>
+                        <p class="profile-role">Super Administrator</p>
+                        <p class="profile-id">ID: SC-ADM-001</p>
+                    </div>
+                    <div class="profile-badges">
+                        <span class="profile-badge verified"><i class="fas fa-check-circle"></i> Verified</span>
+                        <span class="profile-badge admin"><i class="fas fa-shield-alt"></i> Super Admin</span>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat"><span class="ps-number">847</span><span class="ps-label">Tugas Selesai</span></div>
+                    <div class="profile-stat"><span class="ps-number">99.2%</span><span class="ps-label">Uptime</span></div>
+                    <div class="profile-stat"><span class="ps-number">156</span><span class="ps-label">Hari Aktif</span></div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn-edit-profile" onclick="editProfile()"><i class="fas fa-edit"></i> Edit Profile</button>
+                    <button class="btn-change-pass" onclick="changePassword()"><i class="fas fa-key"></i> Ubah Password</button>
+                </div>
+            </div>
+            <div class="profile-details">
+                <div class="profile-section">
+                    <h3><i class="fas fa-user"></i> Informasi Pribadi</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">Nama Lengkap</span><span class="detail-value" id="profileFullName">Budi Santoso, S.T., M.T.</span></div>
+                        <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value">budi.santoso@smartcity.go.id</span></div>
+                        <div class="detail-item"><span class="detail-label">Telepon</span><span class="detail-value" id="profilePhone">+62 812-3456-7890</span></div>
+                        <div class="detail-item"><span class="detail-label">Jabatan</span><span class="detail-value">Kepala Bidang Smart City</span></div>
+                        <div class="detail-item"><span class="detail-label">Departemen</span><span class="detail-value">Dinas Komunikasi & Informatika</span></div>
+                        <div class="detail-item"><span class="detail-label">Tanggal Bergabung</span><span class="detail-value">15 Januari 2024</span></div>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Lokasi & Kantor</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">Kantor</span><span class="detail-value">Gedung Smart City Command Center</span></div>
+                        <div class="detail-item"><span class="detail-label">Alamat</span><span class="detail-value">Jl. Sudirman No. 1, Jakarta Pusat</span></div>
+                        <div class="detail-item"><span class="detail-label">Kota</span><span class="detail-value">Jakarta</span></div>
+                        <div class="detail-item"><span class="detail-label">Zona Tanggung Jawab</span><span class="detail-value">Zona 1-8 (Seluruh Kota)</span></div>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <h3><i class="fas fa-key"></i> Keamanan Akun</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">2FA</span><span class="detail-value" style="color:#10b981;"><i class="fas fa-check-circle"></i> Aktif (Authenticator)</span></div>
+                        <div class="detail-item"><span class="detail-label">Password Terakhir Diubah</span><span class="detail-value">15 April 2026</span></div>
+                        <div class="detail-item"><span class="detail-label">Login Terakhir</span><span class="detail-value">Hari ini, 08:30 WIB</span></div>
+                        <div class="detail-item"><span class="detail-label">IP Address</span><span class="detail-value">203.142.xx.xx (Jakarta)</span></div>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <h3><i class="fas fa-cogs"></i> Akses & Peran</h3>
+                    <div class="role-list">
+                        <div class="role-item"><div class="role-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fas fa-th-large"></i></div><div class="role-info"><h4>Dashboard Admin</h4><p>Akses penuh ke semua modul dashboard</p></div><span class="role-level full">Full Access</span></div>
+                        <div class="role-item"><div class="role-icon" style="background:rgba(6,182,212,0.1);color:#06b6d4;"><i class="fas fa-brain"></i></div><div class="role-info"><h4>AI Analytics</h4><p>Kelola model AI dan prediksi</p></div><span class="role-level full">Full Access</span></div>
+                        <div class="role-item"><div class="role-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-link"></i></div><div class="role-info"><h4>Blockchain</h4><p>Deploy dan kelola smart contract</p></div><span class="role-level full">Full Access</span></div>
+                        <div class="role-item"><div class="role-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fas fa-users-cog"></i></div><div class="role-info"><h4>User Management</h4><p>Kelola akun dan hak akses pengguna</p></div><span class="role-level full">Full Access</span></div>
+                        <div class="role-item"><div class="role-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-cog"></i></div><div class="role-info"><h4>System Settings</h4><p>Konfigurasi sistem dan integrasi</p></div><span class="role-level full">Full Access</span></div>
+                    </div>
+                </div>
+                <div class="profile-section danger-zone">
+                    <h3><i class="fas fa-exclamation-triangle" style="color:#ef4444;"></i> Danger Zone</h3>
+                    <div class="danger-actions">
+                        <div class="danger-item"><div><h4>Reset Semua Preferensi</h4><p>Kembalikan semua pengaturan ke default</p></div><button class="btn-danger-outline" onclick="confirmResetPreferences()">Reset</button></div>
+                        <div class="danger-item"><div><h4>Nonaktifkan Akun</h4><p>Akun akan dinonaktifkan sementara</p></div><button class="btn-danger-outline" onclick="confirmDisableAccount()">Nonaktifkan</button></div>
+                        <div class="danger-item"><div><h4>Hapus Akun</h4><p>Akun dan semua data akan dihapus permanen</p></div><button class="btn-danger" onclick="confirmDeleteAccount()">Hapus Akun</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="dashboard-footer">
+        <div class="footer-left"><p>© 2026 SmartCity Command Center — AI & Blockchain Powered</p></div>
+        <div class="footer-right"><span>v3.2.1</span><span class="footer-sep">|</span><span>Latency: <strong id="latency">12ms</strong></span><span class="footer-sep">|</span><span>Blockchain: <strong id="bcStatus">Synced ✓</strong></span></div>
+    </footer>
 </main>
 
 <script src="logic.js"></script>
